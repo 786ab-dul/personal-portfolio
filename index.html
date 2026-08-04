@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdul Basith · Portfolio</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #f0f5fe 0%, #e1eaf7 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .portfolio-card {
+      max-width: 1250px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      box-shadow: 0 35px 70px rgba(18, 45, 84, 0.12), 0 10px 30px rgba(0, 20, 50, 0.05);
+      padding: 2.5rem 2.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----- PROFILE HEADER with PHOTO ----- */
+    .profile-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 30, 60, 0.07);
+      padding-bottom: 1.6rem;
+      margin-bottom: 2rem;
+      gap: 1.2rem;
+    }
+
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-photo {
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #2a6bb0;
+      box-shadow: 0 8px 18px rgba(42, 107, 176, 0.15);
+      background: #dce8fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #1a4b7a;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .name-title h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0b1f36;
+      line-height: 1.1;
+    }
+
+    .name-title .subhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1rem;
+      margin-top: 0.3rem;
+    }
+
+    .badge {
+      background: #dce8fa;
+      color: #1a4b7a;
+      font-weight: 500;
+      font-size: 0.8rem;
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .contact-links a {
+      color: #1f3d62;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+    }
+
+    .contact-links a i {
+      color: #2a6bb0;
+      font-size: 0.9rem;
+      width: 1rem;
+    }
+
+    .contact-links a:hover {
+      color: #0a294b;
+      transform: translateY(-2px);
+    }
+
+    /* summary */
+    .summary-box {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 1rem 2rem;
+      border-radius: 40px;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid #2a6bb0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #1d324b;
+    }
+
+    .summary-box i {
+      color: #2a6bb0;
+      margin-right: 0.6rem;
+      opacity: 0.8;
+    }
+
+    /* grid */
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 850px) {
+      .portfolio-card {
+        padding: 1.8rem;
+      }
+      .profile-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .profile-left {
+        flex-wrap: wrap;
+      }
+      .contact-links {
+        padding: 0.5rem 1rem;
+        gap: 0.6rem 1rem;
+      }
+      .grid-two {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* section headers */
+    .section-head {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #0b1f36;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid rgba(30, 70, 120, 0.12);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-head i {
+      color: #2a6bb0;
+      font-size: 1.2rem;
+    }
+
+    /* project cards with buttons */
+    .project-item {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+      padding: 1.2rem 1.4rem;
+      border-radius: 28px;
+      margin-bottom: 1.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: 0.2s;
+    }
+
+    .project-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .project-item h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0a1f38;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .date-tag {
+      font-weight: 400;
+      font-size: 0.7rem;
+      background: #e6effa;
+      color: #2b4d77;
+      padding: 0.1rem 1rem;
+      border-radius: 60px;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.5rem;
+      margin: 0.5rem 0 0.4rem;
+    }
+
+    .tech-stack span {
+      background: #e3edfe;
+      color: #1b4a7a;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.9rem;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .project-item p {
+      color: #1e3550;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-top: 0.2rem;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .project-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+      background: rgba(42, 107, 176, 0.08);
+      color: #1a4b7a;
+      border: 1px solid rgba(42, 107, 176, 0.15);
+    }
+
+    .project-links a:hover {
+      background: #2a6bb0;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(42, 107, 176, 0.2);
+    }
+
+    .project-links a i {
+      font-size: 0.8rem;
+    }
+
+    /* experience */
+    .exp-item {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 1rem 1.4rem;
+      border-radius: 24px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .exp-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0a1f38;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .exp-item .company {
+      font-weight: 400;
+      color: #2d4d78;
+      font-size: 0.85rem;
+      display: block;
+      margin-top: -0.1rem;
+    }
+
+    .exp-item ul {
+      padding-left: 1.2rem;
+      margin-top: 0.2rem;
+      color: #1e3550;
+      font-size: 0.87rem;
+      line-height: 1.6;
+      list-style-type: '▹ ';
+    }
+
+    .exp-item ul li {
+      margin-bottom: 0.1rem;
+      padding-left: 0.3rem;
+    }
+
+    /* education */
+    .edu-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 0.8rem 1.4rem;
+      border-radius: 24px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .edu-card h4 {
+      font-weight: 600;
+      color: #0b1f36;
+      font-size: 0.98rem;
+    }
+
+    .edu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.4rem;
+      font-size: 0.8rem;
+      color: #2f4d74;
+      margin-top: 0.2rem;
+    }
+
+    .edu-meta i {
+      width: 1.1rem;
+      color: #2a6bb0;
+    }
+
+    /* certs with view button */
+    .cert-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed rgba(0, 40, 80, 0.07);
+      gap: 0.5rem;
+    }
+
+    .cert-row:last-child {
+      border-bottom: none;
+    }
+
+    .cert-info {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .cert-name {
+      font-weight: 500;
+      color: #142f4d;
+      font-size: 0.9rem;
+    }
+
+    .cert-name i {
+      color: #2a6bb0;
+      width: 1.6rem;
+    }
+
+    .cert-date {
+      font-size: 0.7rem;
+      background: #e6effa;
+      padding: 0.1rem 1rem;
+      border-radius: 60px;
+      color: #1f4570;
+    }
+
+    .cert-view-btn {
+      background: rgba(42, 107, 176, 0.08);
+      border: 1px solid rgba(42, 107, 176, 0.15);
+      color: #1a4b7a;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cert-view-btn:hover {
+      background: #2a6bb0;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(42, 107, 176, 0.2);
+    }
+
+    /* skills */
+    .skill-group {
+      margin-top: 0.7rem;
+    }
+
+    .skill-group .label {
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: #1f3d62;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 0.5rem;
+    }
+
+    .skill-tags span {
+      background: #e3edfe;
+      color: #1a4370;
+      padding: 0.15rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: 0.15s;
+      cursor: default;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .skill-tags span:hover {
+      background: #cddffa;
+      transform: scale(1.03);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid rgba(0, 40, 80, 0.06);
+      margin: 1rem 0;
+    }
+
+    /* ----- VIDEO / DEMO SECTION ----- */
+    .video-section {
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid rgba(30, 70, 120, 0.08);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+    }
+
+    @media (max-width: 650px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      transition: 0.2s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+    }
+
+    .video-card h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0b1f36;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .video-card h4 i {
+      color: #2a6bb0;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      background: #0b1f36;
+      margin-top: 0.3rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 18px;
+    }
+
+    .video-card .demo-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .video-card .demo-links a {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 1rem;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(42, 107, 176, 0.08);
+      color: #1a4b7a;
+      border: 1px solid rgba(42, 107, 176, 0.12);
+      transition: 0.2s;
+    }
+
+    .video-card .demo-links a:hover {
+      background: #2a6bb0;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ----- CONTACT FORM ----- */
+    .contact-section {
+      margin-top: 2.5rem;
+      padding-top: 1.8rem;
+      border-top: 2px solid rgba(30, 70, 120, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1f3d62;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .form-group label i {
+      color: #2a6bb0;
+      font-size: 0.75rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      font-family: 'Inter', sans-serif;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(0, 40, 80, 0.1);
+      border-radius: 30px;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.88rem;
+      transition: 0.2s;
+      color: #0b1f36;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #2a6bb0;
+      box-shadow: 0 0 0 3px rgba(42, 107, 176, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-group textarea {
+      min-height: 80px;
+      resize: vertical;
+      border-radius: 24px;
+    }
+
+    .btn-submit {
+      font-family: 'Inter', sans-serif;
+      background: #1a4b7a;
+      color: white;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px rgba(26, 75, 122, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 0.3rem;
+    }
+
+    .btn-submit:hover {
+      background: #0e3a62;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(26, 75, 122, 0.2);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .btn-submit i {
+      font-size: 0.9rem;
+    }
+
+    #formFeedback {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+      transition: 0.2s;
+    }
+
+    .feedback-success {
+      background: #d4edda;
+      color: #0b5e3a;
+    }
+    .feedback-error {
+      background: #f8d7da;
+      color: #842029;
+    }
+    .feedback-info {
+      background: #cce5ff;
+      color: #004085;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .footer-note {
+      text-align: right;
+      font-size: 0.72rem;
+      color: #5d7a9a;
+      margin-top: 1.8rem;
+      border-top: 1px solid rgba(0, 40, 80, 0.05);
+      padding-top: 1rem;
+    }
+
+    /* ===== LIGHTBOX / MODAL for Certificates ===== */
+    .cert-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      animation: modalFade 0.25s ease;
+    }
+
+    .cert-modal.active {
+      display: flex;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .cert-modal-content {
+      max-width: 750px;
+      width: 100%;
+      background: #fff;
+      border-radius: 32px;
+      padding: 1.8rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      text-align: center;
+    }
+
+    .cert-modal-content img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #f4f7fc;
+    }
+
+    .cert-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: rgba(0, 0, 0, 0.05);
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: #1f3d62;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      font-weight: 300;
+    }
+
+    .cert-modal-close:hover {
+      background: rgba(0, 0, 0, 0.1);
+      transform: rotate(90deg);
+    }
+
+    .cert-modal-title {
+      font-weight: 600;
+      color: #0b1f36;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+
+    /* responsive */
+    @media (max-width: 500px) {
+      .profile-photo {
+        width: 65px;
+        height: 65px;
+        font-size: 2rem;
+      }
+      .name-title h1 {
+        font-size: 2rem;
+      }
+      .cert-modal-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio-card">
+    <!-- ===== HEADER with PHOTO ===== -->
+    <div class="profile-row">
+      <div class="profile-left">
+        <!-- Profile Picture (replace src with your image) -->
+        <img class="profile-photo" src="C:\Users\abdul\OneDrive\Pictures\FAMILY\5THSEM\IMG-20240921-WA0042.jpg" alt="Abdul Basith" />
+        <div class="name-title">
+          <h1>Abdul Basith N</h1>
+          <div class="subhead">
+            <span class="badge"><i class="fas fa-graduation-cap"></i> B.E · Information Science</span>
+            <span class="badge" style="background:#d4e2fa;"><i class="fas fa-map-pin"></i> Bengaluru</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-links">
+        <a href="tel:+917892720184"><i class="fas fa-phone-alt"></i> +91 7892720184</a>
+        <a href="mailto:abdulbasith244344@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+        <a href="https://github.com/786ab-dul"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/abdul-basith-n-7ba323255"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="summary-box">
+      <i class="fas fa-quote-left"></i> Enthusiastic Computer Science student with hands-on experience in Application development, problem-solving using Java and in Data Analytics. Passionate about building efficient, user-focused software solutions and eager to contribute to dynamic technology teams. Strong foundation in coding, debugging, and collaborative development.
+    </div>
+
+    <!-- ===== GRID MAIN ===== -->
+    <div class="grid-two">
+      <!-- LEFT: Projects + Experience -->
+      <div>
+        <div class="section-head"><i class="fas fa-code"></i> Projects</div>
+
+        <!-- Project 1 -->
+        <div class="project-item">
+          <h3>AI-Based Basketball Analysis <span class="date-tag">Jun 2025 – Nov 2025</span></h3>
+          <div class="tech-stack"><span>Python</span><span>OpenCV</span><span>YOLO</span><span>Deep Learning</span></div>
+          <p>Enhanced an AI-driven basketball analysis system to extract insights from NBA game footage using computer vision. Executed player and ball detection with YOLO, tracking algorithms, and zero-shot classification.</p>
+          <div class="project-links">
+            <a href="https://github.com/yourusername/basketball-analysis" target="_blank"><i class="fab fa-github"></i> Code</a>
+            <!-- <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a> -->
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-item">
+          <h3>Two-Way Chatting App <span class="date-tag">Mar 2025 – Jun 2025</span></h3>
+          <div class="tech-stack"><span>React.js</span><span>Node.js</span><span>MongoDB</span><span>Socket.IO</span></div>
+          <p>Developed a real-time chat application enabling users to send and receive messages instantly through a secure and responsive interface using React.js and Socket.IO.</p>
+          <div class="project-links">
+            <a href="https://github.com/786ab-dul/Two-Way-chat-using-MERN" target="_blank"><i class="fab fa-github"></i> Code</a>
+            <!-- <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a> -->
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:1.8rem;"><i class="fas fa-briefcase"></i> Experience</div>
+        <div class="exp-item">
+          <h3>Full Stack Software Developer <span class="date-tag">Feb 2026 – May 2026</span></h3>
+          <span class="company">AiROBOSOFT Products and Services, Bengaluru</span>
+          <ul>
+            <li>Prepared Technical Documentation and maintained project records.</li>
+            <li>Assisted in troubleshooting software and system issues.</li>
+            <li>Collaborated with mentors and team members to solve real-world technical problems.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: Education, Certs, Skills -->
+      <div>
+        <div class="section-head"><i class="fas fa-university"></i> Education</div>
+        <div class="edu-card">
+          <h4>Bachelor of Engineering (B.E) – Information Science &amp; Engineering</h4>
+          <div class="edu-meta">
+            <span><i class="fas fa-calendar-alt"></i> 2022 – 2026</span>
+            <span><i class="fas fa-map-pin"></i> Atria Institute of Technology, Bengaluru</span>
+            <span><i class="fas fa-star"></i> CGPA: 7.3</span>
+          </div>
+          <div style="font-size:0.82rem; color:#2b4a6f; margin-top:0.2rem;">Coursework: Computer Science and Technology</div>
+        </div>
+
+        <!-- ===== CERTIFICATIONS WITH VIEW BUTTONS ===== -->
+        <div class="section-head" style="margin-top:1.8rem;"><i class="fas fa-certificate"></i> Certifications</div>
+
+        <div class="cert-row">
+          <div class="cert-info">
+            <span class="cert-name"><i class="fas fa-chart-bar"></i>Delloite Data Analytics Job Simulation</span>
+            <span class="cert-date">Forage · July 2026</span>
+          </div>
+          <button class="cert-view-btn" data-cert="cert1"><i class="fas fa-eye"></i> View</button>
+        </div>
+
+        <div class="cert-row">
+          <div class="cert-info">
+            <span class="cert-name"><i class="fas fa-mobile-alt"></i>App Development – LaunchEd Global</span>
+            <span class="cert-date">July 2025</span>
+          </div>
+          <button class="cert-view-btn" data-cert="cert2"><i class="fas fa-eye"></i> View</button>
+        </div>
+
+        <div class="section-head" style="margin-top:1.8rem;"><i class="fas fa-cogs"></i> Technical Skills</div>
+        <div class="skill-group">
+          <span class="label"><i class="fas fa-code"></i> Languages &amp; Core</span>
+          <div class="skill-tags">
+            <span>Java (OOP, DSA)</span><span>C programming</span><span>JavaScript</span><span>HTML</span><span>CSS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="label"><i class="fas fa-database"></i> Analytics &amp; Tools</span>
+          <div class="skill-tags">
+            <span>Data Analytics</span><span>Jupyter</span><span>Git</span><span>VS Code</span><span>IntelliJ IDEA</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="label"><i class="fas fa-desktop"></i> OS &amp; Design</span>
+          <div class="skill-tags">
+            <span>Windows</span><span>Ubuntu</span><span>Canva</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <span class="label"><i class="fas fa-tools"></i> Other</span>
+          <div class="skill-tags">
+            <span>Troubleshooting</span><span>System Support</span><span>Technical Documentation</span><span>IT Infrastructure</span>
+          </div>
+        </div>
+        <hr>
+        <div style="display:flex; gap:0.8rem 1.5rem; flex-wrap:wrap; font-size:0.82rem; color:#1f3a5f;">
+          <span><i class="fas fa-map-marker-alt" style="color:#2a6bb0;"></i> Bengaluru</span>
+          <span><i class="fas fa-id-badge" style="color:#2a6bb0;"></i> https://www.linkedin.com/in/abdul-basith-n-7ba323255</span>
+          <span><i class="fas fa-calendar-check" style="color:#2a6bb0;"></i> Open to opportunities</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== VIDEO / DEMO SECTION ===== -->
+    <!-- <div class="video-section">
+      <div class="section-head"><i class="fas fa-play-circle"></i> Project Demos &amp; Videos</div>
+      <div class="video-grid">
+        <div class="video-card">
+          <h4><i class="fas fa-basketball-ball"></i> AI Basketball Analysis</h4>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Demo Video" allowfullscreen></iframe>
+          </div>
+          <div class="demo-links">
+            <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <h4><i class="fas fa-comments"></i> Two-Way Chat App</h4>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Chat App Demo" allowfullscreen></iframe>
+          </div>
+          <div class="demo-links">
+            <a href="#" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <div class="contact-section">
+      <div class="section-head"><i class="fas fa-paper-plane"></i> Contact Me</div>
+
+      <form id="contactForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+            <input type="text" id="fullName" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email Address *</label>
+            <input type="email" id="email" placeholder="recruiter@company.com" required />
+          </div>
+          <div class="form-group full-width">
+            <label for="subject"><i class="fas fa-tag"></i> Subject</label>
+            <input type="text" id="subject" placeholder="Opportunity / Collaboration" value="Portfolio Contact" />
+          </div>
+          <div class="form-group full-width">
+            <label for="message"><i class="fas fa-comment-dots"></i> Message *</label>
+            <textarea id="message" placeholder="Tell me about the role or project..." required></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 0.3rem;">
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+          <span id="formFeedback"></span>
+        </div>
+      </form>
+
+      <div style="margin-top: 0.8rem; font-size:0.8rem; color:#3f5f82; display:flex; gap:1.2rem; flex-wrap:wrap;">
+        <span><i class="fas fa-phone-alt" style="color:#2a6bb0;"></i> +91 7892720184</span>
+        <span><i class="fas fa-envelope" style="color:#2a6bb0;"></i> abdulbasith244344@gmail.com</span>
+        <span><i class="fab fa-linkedin" style="color:#2a6bb0;"></i> https://www.linkedin.com/in/abdul-basith-n-7ba323255</span>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-chevron-circle-right" style="color:#2a6bb0;"></i> Interactive portfolio · Abdul Basith N
+    </div>
+  </div>
+
+  <!-- ===== CERTIFICATE MODAL (Lightbox) ===== -->
+  <div class="cert-modal" id="certModal">
+    <div class="cert-modal-content">
+      <button class="cert-modal-close" id="certModalClose">&times;</button>
+      <div class="cert-modal-title" id="certModalTitle">Certificate</div>
+      <img id="certModalImage" src="" alt="Certificate" />
+    </div>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- EMAILJS CONFIG ----------
+      // 🔐 REPLACE with your actual EmailJS credentials (free from emailjs.com)
+      const EMAILJS_CONFIG = {
+        publicKey: "YOUR_PUBLIC_KEY", // 👈 replace
+        serviceID: "YOUR_SERVICE_ID", // 👈 replace
+        templateID: "YOUR_TEMPLATE_ID" // 👈 replace
+      };
+
+      if (EMAILJS_CONFIG.publicKey !== "YOUR_PUBLIC_KEY") {
+        emailjs.init(EMAILJS_CONFIG.publicKey);
+      }
+
+      // DOM refs
+      const form = document.getElementById('contactForm');
+      const feedback = document.getElementById('formFeedback');
+      const submitBtn = document.getElementById('submitBtn');
+      const fullName = document.getElementById('fullName');
+      const email = document.getElementById('email');
+      const subject = document.getElementById('subject');
+      const message = document.getElementById('message');
+
+      function setFeedback(msg, type) {
+        feedback.textContent = msg;
+        feedback.className = '';
+        if (type === 'success') {
+          feedback.classList.add('feedback-success');
+          setTimeout(() => {
+            if (feedback.classList.contains('feedback-success')) {
+              feedback.textContent = '';
+              feedback.className = '';
+            }
+          }, 8000);
+        } else if (type === 'error') {
+          feedback.classList.add('feedback-error');
+        } else if (type === 'info') {
+          feedback.classList.add('feedback-info');
+        }
+      }
+
+      function setLoading(isLoading) {
+        if (isLoading) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        }
+      }
+
+      // ---------- FORM SUBMIT ----------
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = fullName.value.trim();
+        const emailVal = email.value.trim();
+        const subjectVal = subject.value.trim() || 'Portfolio Contact';
+        const messageVal = message.value.trim();
+
+        if (!name) {
+          setFeedback('⚠️ Please enter your full name.', 'error');
+          fullName.focus();
+          return;
+        }
+        if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+          setFeedback('⚠️ Please enter a valid email address.', 'error');
+          email.focus();
+          return;
+        }
+        if (!messageVal || messageVal.length < 10) {
+          setFeedback('⚠️ Please enter a message (at least 10 characters).', 'error');
+          message.focus();
+          return;
+        }
+
+        if (EMAILJS_CONFIG.publicKey === "YOUR_PUBLIC_KEY") {
+          setFeedback('⚠️ Email service not configured. Please set up EmailJS (see console).', 'error');
+          console.warn('📧 EmailJS not configured. Get free keys at https://www.emailjs.com/');
+          return;
+        }
+
+        setLoading(true);
+        setFeedback('⏳ Sending your message...', 'info');
+
+        emailjs.send(
+            EMAILJS_CONFIG.serviceID,
+            EMAILJS_CONFIG.templateID, {
+              from_name: name,
+              from_email: emailVal,
+              subject: subjectVal,
+              message: messageVal,
+              to_name: 'Abdul Basith',
+              reply_to: emailVal
+            }
+          )
+          .then(() => {
+            setLoading(false);
+            setFeedback('✅ Message sent successfully! I\'ll get back to you soon.', 'success');
+            form.reset();
+            document.getElementById('subject').value = 'Portfolio Contact';
+          })
+          .catch((err) => {
+            console.error('EmailJS error:', err);
+            setLoading(false);
+            setFeedback('❌ Failed to send. Please try again or contact me directly via email.', 'error');
+          });
+      });
+
+      // ---------- CERTIFICATE MODAL ----------
+      const modal = document.getElementById('certModal');
+      const modalImage = document.getElementById('certModalImage');
+      const modalTitle = document.getElementById('certModalTitle');
+      const modalClose = document.getElementById('certModalClose');
+
+      // Certificate data: map cert ID to image URL and title
+      const certData = {
+        cert1: {
+          title: 'Delloite Data Analytics Job Simulation',
+          image: "https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/mal8rpbhoekzqx95stuh"
+        },
+        cert2: {
+          title: 'App Development – LaunchEd Global',
+          image: 'https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/zryqzhrwldtxva7tj4vf'
+        }
+      };
+
+      // Open modal on view button click
+      document.querySelectorAll('.cert-view-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const certId = this.getAttribute('data-cert');
+          const data = certData[certId];
+          if (data) {
+            modalTitle.textContent = data.title;
+            modalImage.src = data.image;
+            modalImage.alt = data.title;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+      });
+
+      // Close modal functions
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      modalClose.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          closeModal();
+        }
+      });
+
+      // ---------- SOCIAL LINK INTERACTIONS ----------
+      document.querySelectorAll('.contact-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') {
+            e.preventDefault();
+            const icon = this.querySelector('i');
+            if (icon) {
+              if (icon.className.includes('github')) alert('🌐 GitHub: github.com/abdul-basith (demo)');
+              else if (icon.className.includes('linkedin')) alert('🔗 LinkedIn: linkedin.com/in/abdul-basith (demo)');
+            }
+          }
+        });
+      });
+
+      // Summary click effect
+      document.querySelector('.summary-box').addEventListener('click', function() {
+        this.style.transition = '0.1s';
+        this.style.transform = 'scale(0.99)';
+        setTimeout(() => { this.style.transform = 'scale(1)'; }, 150);
+      });
+
+      console.log('✅ Portfolio ready!');
+      if (EMAILJS_CONFIG.publicKey === "YOUR_PUBLIC_KEY") {
+        console.warn('⚠️ EmailJS not configured. Update EMAILJS_CONFIG with your credentials from emailjs.com');
+      }
+    })();
+  </script>
+</body>
+</html>
